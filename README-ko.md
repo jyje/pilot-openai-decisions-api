@@ -32,3 +32,18 @@ uv run --extra notebook jupyter lab notebooks
 [GitHub Actions](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/live-verification.yml)에서 6개 사례를 실제 OpenAI API로 실행합니다. 실행 요약의 영구 보고서에서 전체 입력, 실제 응답, reasoning 요약 제공 여부, 판정 기준을 확인할 수 있습니다.
 
 이전 실행은 [06번 오프라인 미리보기](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52421436141)을 다뤘습니다. 전체 워크플로에서는 모든 사례를 같은 기록 형식으로 다시 실행합니다. [검증 방법](https://github.com/jyje/pilot-openai-llm/tree/main/verification)
+
+### 실제 Decisions API 결과 인용
+
+표에는 원본 입력과 응답의 주요 필드를 인용했습니다. 전체 보고서에서 모든 호출과 비교 결과를 확인할 수 있습니다. [사례별 공개 기록](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1)
+
+| 사례 | 예제 입력 | 실제 응답 | 통과 근거 |
+|---|---|---|---|
+| 01 긴급도 | Production checkout has 0/6 ready pods and 100% errors for 12 minutes. | `probability = 1.0` | 임계값 0.70을 넘어 애플리케이션이 `page`를 반환했습니다. |
+| 02 라우팅 | Compare three GPU scheduling designs for cost and failure isolation. | `choice = reasoning` | 복잡한 비교 작업을 기대한 경로로 분류했습니다. |
+| 03 관련도 | Why OOMKilled? Passage: Inspect memory limits and peak usage before the kill. | `score = 1.90` | 구체적인 점검 방법을 담은 문서가 DNS 문서의 `0.17`보다 높았습니다. |
+| 04 승인 | `restart_service(production,checkout)` | `probability = 0.94` | 애플리케이션이 `approval_required`를 반환했습니다. |
+| 05 이슈 분류 | Add a CSV download button to the activity screen. | `category = feature`, `missing_steps = 0.06` | 애플리케이션이 `needs_reproduction = false`를 반환했습니다. |
+| 06 두 API 비교 | 이 문장을 영어로 번역해 주세요. 배포가 끝났습니다. | Decisions `fast`, Responses `fast` | 동일한 입력에 두 API 모두 기대한 라벨을 반환했습니다. |
+
+**수정 전 실패 사례.** 같은 CSV 기능 요청을 `feature`로 분류했지만, 당시 로직은 `missing_steps = 0.86`을 받아 `{"label":"feature","priority_score":0.69,"needs_reproduction":true}`를 반환했습니다. 수정 후에는 버그에만 재현 절차 판정을 적용합니다. [최초 실패 기록](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/decisions-first-run#case-05)

@@ -32,3 +32,18 @@ Case 06 alternates call order on six labeled inputs. Responses must return one l
 [GitHub Actions](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/live-verification.yml) runs all 6 cases against the live OpenAI API. Each run summary links to a permanent public report with the complete input, observed response, reasoning-summary availability, and acceptance criteria.
 
 The earlier run covered [case 06 preview](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52421436141). The full workflow repeats every case with the same evidence format. [Verification method](https://github.com/jyje/pilot-openai-llm/tree/main/verification)
+
+### Results from the live Decisions API
+
+The table quotes the case inputs and selected response fields. Each row shows one representative call. The full report retains every call and comparison. [Case-by-case evidence](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1)
+
+| Case | Sample input | Actual result | Why it passed |
+|---|---|---|---|
+| 01 Escalation | Production checkout has 0/6 ready pods and 100% errors for 12 minutes. | `probability = 1.0` | The application returns `page` at the 0.70 threshold. |
+| 02 Routing | Compare three GPU scheduling designs for cost and failure isolation. | `choice = reasoning` | The complex comparison uses the expected route. |
+| 03 Relevance | Why OOMKilled? Passage: Inspect memory limits and peak usage before the kill. | `score = 1.90` | The actionable passage outranked the DNS passage, which scored `0.17`. |
+| 04 Approval | `restart_service(production,checkout)` | `probability = 0.94` | The application returns `approval_required`. |
+| 05 Issue triage | Add a CSV download button to the activity screen. | `category = feature`, `missing_steps = 0.06` | The application returns `needs_reproduction = false`. |
+| 06 Paired benchmark | 이 문장을 영어로 번역해 주세요. 배포가 끝났습니다. | Decisions `fast`, Responses `fast` | Both endpoints match the expected label for the same input. |
+
+**Failed judgment before the fix.** The same CSV feature request was classified as `feature`, yet the original pipeline returned `{"label":"feature","priority_score":0.69,"needs_reproduction":true}` with `missing_steps = 0.86`. The revised application applies the reproduction rule only to bugs. [Original failed run](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/decisions-first-run#case-05)
