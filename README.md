@@ -26,3 +26,9 @@ Set OPENAI_API_KEY and run `uv run python main.py 6 --live` for the paid compari
 Case 06 alternates call order on six labeled inputs. Responses must return one label. Refusals and invalid labels count as misses. Median latency includes network time. This small comparison cannot establish general performance. No infrastructure actions or MCP calls are executed.
 
 [Decisions API](https://developers.openai.com/api/docs/guides/decisions) · [Pricing](https://developers.openai.com/api/docs/pricing) · 2026-12-29 · USD / 1M tokens, short context, estimated only. Input $0.10, cached $0.01, 30m write $0.125, output $0 Decisions / $0.50 Responses.
+
+## Full live verification
+
+[GitHub Actions](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/live-verification.yml) runs all 6 cases against the live OpenAI API. Each run summary links to a permanent public report with the complete input, observed response, reasoning-summary availability, and acceptance criteria.
+
+The earlier run covered [case 06 preview](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52421436141). The full workflow repeats every case with the same evidence format. [Verification method](https://github.com/jyje/pilot-openai-llm/tree/main/verification)

@@ -31,6 +31,16 @@ def test_ranking_and_multi():
     assert row["decision"]["needs_reproduction"]
 
 
+def test_reproduction_only_applies_to_bugs():
+    for category in ("feature", "docs"):
+        answers = [
+            {"type": "choice", "name": "category", "choice": category},
+            {"type": "score", "name": "severity", "score": 0.4},
+            {"type": "predicate", "name": "missing_steps", "probability": 0.99},
+        ]
+        assert report.interpret(5, answers, 0.7)["needs_reproduction"] is False
+
+
 def test_rates():
     usage = {
         "input_tokens": 1000,

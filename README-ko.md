@@ -26,3 +26,9 @@ uv run --extra notebook jupyter lab notebooks
 06은 같은 합성 입력에 대해 API 호출 순서를 번갈아 바꿉니다. Responses는 라벨 하나만 출력하도록 요청합니다. 정확도는 정답과 일치한 비율입니다. 거부와 형식 오류도 분모에 포함합니다. 표본 6건으로 일반적인 성능을 추정할 수 없습니다. MCP 호출과 인프라 변경은 수행하지 않습니다.
 
 [Decisions API](https://developers.openai.com/api/docs/guides/decisions) · [Pricing](https://developers.openai.com/api/docs/pricing) · 2026-12-29 · USD / 1M tokens, short context, estimated only. Input $0.10, cached $0.01, 30m write $0.125, output $0 Decisions / $0.50 Responses.
+
+## 전체 실제 API 검증
+
+[GitHub Actions](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/live-verification.yml)에서 6개 사례를 실제 OpenAI API로 실행합니다. 실행 요약의 영구 보고서에서 전체 입력, 실제 응답, reasoning 요약 제공 여부, 판정 기준을 확인할 수 있습니다.
+
+이전 실행은 [06번 오프라인 미리보기](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52421436141)을 다뤘습니다. 전체 워크플로에서는 모든 사례를 같은 기록 형식으로 다시 실행합니다. [검증 방법](https://github.com/jyje/pilot-openai-llm/tree/main/verification)

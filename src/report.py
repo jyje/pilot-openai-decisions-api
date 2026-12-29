@@ -84,10 +84,12 @@ def interpret(case, answers, threshold):
         return by_name["route"]["choice"]
     if case == 3:
         return round(by_name["relevance"]["score"], 4)
+    category = by_name["category"]["choice"]
     return {
-        "label": by_name["category"]["choice"],
+        "label": category,
         "priority_score": by_name["severity"]["score"],
-        "needs_reproduction": by_name["missing_steps"]["probability"] >= threshold,
+        "needs_reproduction": category == "bug"
+        and by_name["missing_steps"]["probability"] >= threshold,
     }
 
 

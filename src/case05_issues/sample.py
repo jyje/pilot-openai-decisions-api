@@ -22,7 +22,8 @@ QUESTIONS = [
         "type": "score",
     },
     {
-        "instructions": "Are reproduction steps missing for a reported bug?",
+        "instructions": "Are reproduction steps missing for a reported bug? Answer false "
+        "for feature requests and documentation changes.",
         "name": "missing_steps",
         "type": "predicate",
     },
