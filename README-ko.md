@@ -1,0 +1,28 @@
+# 🚀 OpenAI Decisions API
+
+[English](README.md) · [한국어](README-ko.md) · [CI](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/ci.yml) · [Live notebooks](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/live.yml)
+
+GPT-6 Luna로 판정 결과를 비교합니다. Python과 Jupyter는 [실행 코드](src/report.py)를 공유합니다. 기본 실행은 합성 입력과 모의 응답을 사용합니다.
+
+| 번호 | 노트북 | 질문과 입력 | 실제 실행 시 호출 수 |
+|---|---|---|---|
+| 01 | [Kubernetes 장애 긴급도](src/notebooks/01-incident.ipynb) | [Python](src/case01_incident/sample.py) | 3 |
+| 02 | [LLM 요청 라우팅](src/notebooks/02-routing.ipynb) | [Python](src/case02_routing/sample.py) | 3 |
+| 03 | [RAG 검색 결과 재정렬](src/notebooks/03-relevance.ipynb) | [Python](src/case03_relevance/sample.py) | 3 |
+| 04 | [MCP 호출 전 승인 검토](src/notebooks/04-approval.ipynb) | [Python](src/case04_approval/sample.py) | 3 |
+| 05 | [GitHub 이슈 분류 및 우선순위](src/notebooks/05-issues.ipynb) | [Python](src/case05_issues/sample.py) | 3 |
+| 06 | [Decisions와 Responses 비교](src/notebooks/06-benchmark.ipynb) | [Python](src/case06_benchmark/sample.py) | 12 |
+
+```sh
+cd src
+uv sync --extra notebook
+uv run pytest -q
+uv run python main.py 1 --threshold 0.6
+uv run --extra notebook jupyter lab notebooks
+```
+
+환경 변수 OPENAI_API_KEY를 설정한 뒤 `uv run python main.py 6 --live`로 유료 비교를 실행합니다. GitHub에서는 Actions Secret OPENAI_API_KEY를 교체하고 Live notebooks에서 main, 사례 번호, live를 선택하세요. preview는 무료입니다. 공개 가능한 데이터만 사용하세요. 결과는 아티팩트에 14일간 남으며 publish를 켜면 공개 results 브랜치에도 게시됩니다.
+
+06은 같은 합성 입력에 대해 API 호출 순서를 번갈아 바꿉니다. Responses는 라벨 하나만 출력하도록 요청합니다. 정확도는 정답과 일치한 비율입니다. 거부와 형식 오류도 분모에 포함합니다. 표본 6건으로 일반적인 성능을 추정할 수 없습니다. MCP 호출과 인프라 변경은 수행하지 않습니다.
+
+[Decisions API](https://developers.openai.com/api/docs/guides/decisions) · [Pricing](https://developers.openai.com/api/docs/pricing) · 2026-12-29 · USD / 1M tokens, short context, estimated only. Input $0.10, cached $0.01, 30m write $0.125, output $0 Decisions / $0.50 Responses.
