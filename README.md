@@ -12,7 +12,7 @@ Evaluate incidents, routing, relevance, approval, and issue triage with typed de
 [English](README.md) · [한국어](README-ko.md) · [Notebooks](#sample-notebooks) · [Full verification](#full-live-verification) · [Public index](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
 
 <!-- verification:latest:start -->
-**6/6** scenarios passed · [Latest successful CI](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52426964300) · [Public report](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1)
+**6/6** scenarios passed · [Latest successful CI](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52426964300/attempts/1) · [Public report](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1)
 <!-- verification:latest:end -->
 
 </div>
