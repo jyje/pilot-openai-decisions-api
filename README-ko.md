@@ -1,8 +1,27 @@
+<div align="center">
+
 # 🚀 OpenAI Decisions API
 
-[English](README.md) · [한국어](README-ko.md) · [CI](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/ci.yml) · [Live notebooks](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/live.yml)
+정해진 응답 타입으로 장애 긴급도, 라우팅, 관련도, 승인, 이슈 분류를 검증합니다.
+
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
+[![OpenAI model](https://img.shields.io/badge/OpenAI-gpt--6--luna-10A37F)](https://developers.openai.com/api/docs/models/gpt-6-luna)
+[![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-F37626)](https://jupyter.org/)
+[![uv](https://img.shields.io/badge/Dependencies-uv-6B4FBB)](https://docs.astral.sh/uv/)
+
+[English](README.md) · [한국어](README-ko.md) · [예제 노트북](#실제-사용-사례) · [전체 검증](#전체-실제-api-검증) · [공개 인덱스](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
+
+<!-- verification:latest:start -->
+**6/6** 사례 통과 · [최신 성공 CI](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52426964300) · [공개 보고서](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1)
+<!-- verification:latest:end -->
+
+</div>
+
+## 실제 사용 사례
 
 GPT-6 Luna로 판정 결과를 비교합니다. Python과 Jupyter는 [실행 코드](src/report.py)를 공유합니다. 기본 실행은 합성 입력과 모의 응답을 사용합니다.
+
+[오프라인 노트북 CI](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/ci.yml) · [개별 사례 실행](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/live.yml)
 
 | 번호 | 노트북 | 질문과 입력 | 실제 실행 시 호출 수 |
 |---|---|---|---|
@@ -28,8 +47,6 @@ uv run --extra notebook jupyter lab notebooks
 [Decisions API](https://developers.openai.com/api/docs/guides/decisions) · [Pricing](https://developers.openai.com/api/docs/pricing) · 2026-12-29 · USD / 1M tokens, short context, estimated only. Input $0.10, cached $0.01, 30m write $0.125, output $0 Decisions / $0.50 Responses.
 
 ## 전체 실제 API 검증
-
-[최신 성공 CI](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52426964300) · [공개 보고서](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1)
 
 [GitHub Actions](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/live-verification.yml)에서 6개 사례를 실제 OpenAI API로 실행합니다. 실행 요약의 영구 보고서에서 전체 입력, 실제 응답, reasoning 요약 제공 여부, 판정 기준을 확인할 수 있습니다.
 

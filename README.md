@@ -1,8 +1,27 @@
+<div align="center">
+
 # 🚀 OpenAI Decisions API
 
-[English](README.md) · [한국어](README-ko.md) · [CI](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/ci.yml) · [Live notebooks](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/live.yml)
+Evaluate incidents, routing, relevance, approval, and issue triage with typed decisions.
+
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
+[![OpenAI model](https://img.shields.io/badge/OpenAI-gpt--6--luna-10A37F)](https://developers.openai.com/api/docs/models/gpt-6-luna)
+[![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-F37626)](https://jupyter.org/)
+[![uv](https://img.shields.io/badge/Dependencies-uv-6B4FBB)](https://docs.astral.sh/uv/)
+
+[English](README.md) · [한국어](README-ko.md) · [Notebooks](#sample-notebooks) · [Full verification](#full-live-verification) · [Public index](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
+
+<!-- verification:latest:start -->
+**6/6** scenarios passed · [Latest successful CI](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52426964300) · [Public report](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1)
+<!-- verification:latest:end -->
+
+</div>
+
+## Sample notebooks
 
 Six GPT-6 Luna examples share a [Python runner](src/report.py). Offline runs use synthetic fixtures and omit performance metrics.
+
+[Offline notebook CI](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/ci.yml) · [Single-sample live notebooks](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/live.yml)
 
 | ID | Notebook | Inputs | Live calls |
 |---|---|---|---|
@@ -28,8 +47,6 @@ Case 06 alternates call order on six labeled inputs. Responses must return one l
 [Decisions API](https://developers.openai.com/api/docs/guides/decisions) · [Pricing](https://developers.openai.com/api/docs/pricing) · 2026-12-29 · USD / 1M tokens, short context, estimated only. Input $0.10, cached $0.01, 30m write $0.125, output $0 Decisions / $0.50 Responses.
 
 ## Full live verification
-
-[Latest successful CI](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52426964300) · [Public report](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1)
 
 [GitHub Actions](https://github.com/jyje/pilot-openai-decisions-api/actions/workflows/live-verification.yml) runs all 6 cases against the live OpenAI API. Each run summary links to a permanent public report with the complete input, observed response, reasoning-summary availability, and acceptance criteria.
 
